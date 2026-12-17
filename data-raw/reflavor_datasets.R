@@ -51,12 +51,13 @@ usethis::use_data(reaction_times, overwrite = TRUE)
 # --- 2a. real_or_ai: simulated, not a transform of any dslabs dataset ------
 # One "real photo or AI-generated?" judgement per participant (n = 600), so
 # the observations are independent. Image type and time pressure are
-# randomised (balanced); AI familiarity is a 0-10 self-rating. True model on
+# randomised (balanced); AI familiarity is a 0-10 questionnaire score with one
+# decimal (continuous, not a 0-10 integer rating; changed in 0.15.0). True model on
 # the log-odds scale: 1.1 + 0.15 * (familiarity - 5) - 0.7 * pressure
 # - 0.3 * illustration - 0.4 * pressure x illustration.
 set.seed(2027)
 .n_roa <- 600
-.fam <- as.integer(pmin(10, pmax(0, round(rnorm(.n_roa, 5, 2.2)))))
+.fam <- round(pmin(10, pmax(0, rnorm(.n_roa, 5, 2.2))), 1)
 .img <- factor(sample(rep(c("photo", "illustration"), .n_roa / 2)),
                levels = c("photo", "illustration"))
 .prs <- factor(sample(rep(c("no", "yes"), .n_roa / 2)), levels = c("no", "yes"))

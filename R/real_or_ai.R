@@ -4,15 +4,17 @@
 #' participants sees one image and judges whether it is a real photograph or
 #' an AI-generated image. The type of image and whether the participant has
 #' to answer under time pressure are assigned at random; familiarity with
-#' generative AI tools is a self-rating. Each participant gives one judgement,
+#' generative AI tools is measured with a short questionnaire. Each participant gives one judgement,
 #' so the observations are independent. Commonly used to illustrate logistic
 #' regression: a binary outcome (correct or not), odds ratios, predicted
 #' probabilities and interactions.
 #'
 #' \itemize{
 #'   \item id. Participant identifier.
-#'   \item ai_familiarity. Self-rated familiarity with generative AI tools,
-#'     an integer from 0 (never used them) to 10 (use them every day).
+#'   \item ai_familiarity. Familiarity with generative AI tools, the score
+#'     of a short questionnaire from 0 (never used them) to 10 (use them
+#'     every day), with one decimal: a numerical variable, not a 0-10
+#'     rating.
 #'   \item image_type. The image shown, \code{photo} or \code{illustration}
 #'     (randomised, 300 each).
 #'   \item time_pressure. Whether the participant had to answer within three
@@ -39,7 +41,8 @@
 #'
 #' @source Simulated in \code{data-raw/reflavor_datasets.R} with a fixed
 #'   seed. Familiarity is drawn from a normal distribution (mean 5, SD 2.2),
-#'   rounded and truncated to 0-10. \code{correct} is drawn from a Bernoulli
+#'   truncated to 0-10 and rounded to one decimal (until 0.14.0 it was
+#'   rounded to an integer). \code{correct} is drawn from a Bernoulli
 #'   distribution whose log-odds are
 #'   1.1 + 0.15 (familiarity - 5) - 0.7 (time pressure) - 0.3 (illustration)
 #'   - 0.4 (time pressure x illustration).
